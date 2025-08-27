@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Batalhas - Total Battle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100px;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Calculadora de Batalhas - Total Battle</h1>
+
+  <label>Poder do Exército:</label>
+  <input type="number" id="poder" value="1000000">
+
+  <label>Nível das Tropas (1 a 10):</label>
+  <input type="number" id="nivelTropas" min="1" max="10" value="5">
+
+  <label>Nível do Dragão (1 a 10):</label>
+  <input type="number" id="nivelDragao" min="1" max="10" value="3">
+
+  <label>Nível do Monstro (1 a 10):</label>
+  <input type="number" id="nivelMonstro" min="1" max="10" value="4">
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function calcular() {
+      const poder = parseInt(document.getElementById('poder').value);
+      const nivelTropas = parseInt(document.getElementById('nivelTropas').value);
+      const nivelDragao = parseInt(document.getElementById('nivelDragao').value);
+      const nivelMonstro = parseInt(document.getElementById('nivelMonstro').value);
+
+      // Multiplicadores fictícios baseados na experiência
+      const multiTropas = 1 + (nivelTropas * 0.2);
+      const multiDragao = 1 + (nivelDragao * 0.1);
+      const dificuldadeMonstro = 100000 * nivelMonstro * 1.5;
+
+      const poderFinal = poder * multiTropas * multiDragao;
+
+      let chance = Math.floor((poderFinal / dificuldadeMonstro) * 100);
+
+      // Limite entre 0 e 100%
+      if (chance > 100) chance = 100;
+      if (chance < 0) chance = 0;
+
+      let resultado = '';
+      if (chance >= 80) {
+        resultado = `Alta chance de vitória! (${chance}%)`;
+      } else if (chance >= 50) {
+        resultado = `Chance moderada (${chance}%) — Prepare-se bem.`;
+      } else {
+        resultado = `Baixa chance de vitória (${chance}%) — Reforce seu exército.`;
+      }
+
+      document.getElementById('resultado').innerText = resultado;
+    }
+  </script>
+
+</body>
+</html>
